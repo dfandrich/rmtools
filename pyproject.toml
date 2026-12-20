@@ -89,7 +89,7 @@ docstring-convention = "google"
 blanks-before-imports = 1
 
 [tool.ruff]
-lint.ignore = ["I001"]
+lint.ignore = ["RUF105", "RUF201", "I001", "PLW1514"]
 lint.external = ["PIE786"]
 
 [tool.pyrefly]

@@ -423,7 +423,7 @@ def get_pagure_repo(url: str) -> str:
     if parts[1] in frozenset({'api', 'docs', 'fork', 'user'}):
         return ''
 
-    if len(parts) == 2 or len(parts) == 3 and not parts[2]:
+    if len(parts) == 2 or (len(parts) == 3 and not parts[2]):
         return parts[1]
 
     # Possibly Two levels
@@ -437,7 +437,7 @@ def get_pagure_repo(url: str) -> str:
     # URL part (the file name) than the other hosts. This isn't a perfect heuristic but
     # it should be generally more accurate.
     if (netloc.lower() == 'releases.pagure.org'
-       and (len(parts) == 3 or len(parts) == 4 and not parts[3])):
+       and (len(parts) == 3 or (len(parts) == 4 and not parts[3]))):
         return parts[1]
 
     # Two levels
